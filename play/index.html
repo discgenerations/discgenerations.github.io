@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0F3D32">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; form-action 'none'; base-uri 'none'">
 <title>Play | Disc Generations</title>
 <style>
 :root{color-scheme:dark;--bg:#0F3D32;--light:#F7F2E7;--gold:#e2bd70;--muted:#b6c7b9;--line:rgba(247,242,231,.22)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 10%,#28594b 0%,#16473a 38%,var(--bg) 80%);color:var(--light);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;display:flex;flex-direction:column}header,footer{padding:24px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}footer{border-bottom:0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header strong{letter-spacing:.04em}header a:last-child{font-size:14px;color:var(--muted)}main{flex:1;display:grid;place-items:center;padding:56px 20px}.panel{width:min(100%,480px);padding:clamp(25px,6vw,48px);background:#123a30;border:1px solid var(--line);border-radius:16px;box-shadow:0 28px 80px #061a1455}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold)}h1{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.05em;margin:12px 0 16px}p{color:var(--muted);margin:0 0 24px}label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}input{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:#0d2f27;color:var(--light);font:inherit}button{width:100%;margin-top:16px;border:0;border-radius:100px;padding:13px 22px;background:#C6922E;color:#1F241F;font:inherit;font-weight:800;cursor:pointer}button:disabled{opacity:.6;cursor:wait}button:hover:not(:disabled){background:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.notice{font-size:13px;color:#ffe0a2;min-height:1.6em;margin-top:12px;margin-bottom:0}[hidden]{display:none!important}.lock{width:44px;height:44px;margin-bottom:18px;color:var(--gold)}
+#private{width:min(100%,1040px)}.video-player{aspect-ratio:16/9;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#071e18}.video-player iframe{display:block;width:100%;height:100%;border:0}.video-link{display:inline-block;margin-top:12px;color:var(--gold);font-size:14px;font-weight:700}#private #lock{width:auto;margin-top:24px;display:block}
 </style>
 </head>
 <body>
@@ -23,17 +24,19 @@
 <form id="unlock" autocomplete="off"><label for="password">Password</label><input id="password" type="password" required autocomplete="off" spellcheck="false" autocapitalize="none"><button id="submit" type="submit">Unlock Play →</button><p class="notice" id="notice" role="status" aria-live="polite"></p></form>
 <noscript><p>JavaScript is required to decrypt this page.</p></noscript>
 </section>
-<section class="panel" id="private" hidden><div class="eyebrow">Disc Generations / Play</div><h1 id="private-title"></h1><p id="private-body"></p><button id="lock" type="button">Lock page</button></section>
+<section class="panel" id="private" hidden><div class="eyebrow">Disc Generations / Play</div><h1 id="private-title"></h1><p id="private-body"></p><div id="video-player" class="video-player"></div><a id="video-link" class="video-link" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><button id="lock" type="button">Lock page</button></section>
 </main><footer><span>© Disc Generations 2026</span><span>Different Ages. Same Game.</span></footer>
 <script>
 "use strict";
-const salt="EXbGfF5Kw//WnunjBRCQKg==",iv="4BOSOfk91v+4NeT+",ciphertext="oIyMvDHcUfVpreQFnuDn4NkfdRo2W0eIJu1rBkuG2n6keQ7Mvxq160EK3+aC0sDTopYavlK5wKlWjhDv8eAXkNdI/xKs4mUmXW9ObvdH9AOLdP4NtM4TEljr5MZYMsAH7sGCGFNC8Sk=";
+const salt="5BsOVCHB8GO9QDC1+79IdA==",iv="sILV3IVhtLzYVL9/",ciphertext="YXZbubWBuEiN48OfwA+q8YyCtf+bODw5bt5qMboqRI5lrcNUntagmuXVnA9nTn41oXGhRqqqU2EmDZ+NlFskIva5qj99nflt2tKABsVlHq90rHtd3+pJTMdmx7MwxwYiBwUoSd1WgDCqxNjRupC7V9GlsocdRBkm+7KSkD6uyp+p058=";
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const gate=document.getElementById("gate"),space=document.getElementById("private"),input=document.getElementById("password"),notice=document.getElementById("notice"),submit=document.getElementById("submit");
-function lock(){space.hidden=true;gate.hidden=false;document.getElementById("private-title").textContent="";document.getElementById("private-body").textContent="";input.value="";notice.textContent="";}
+const player=document.getElementById("video-player"),videoLink=document.getElementById("video-link");
+function mountVideo(id){if(typeof id!=="string"||!/^[A-Za-z0-9_-]{11}$/.test(id))throw Error("Invalid video ID");const iframe=document.createElement("iframe");iframe.title="YouTube video player";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";iframe.allowFullscreen=true;iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";player.replaceChildren(iframe);videoLink.href="https://www.youtube.com/watch?v="+id;}
+function lock(){player.replaceChildren();videoLink.removeAttribute("href");space.hidden=true;gate.hidden=false;document.getElementById("private-title").textContent="";document.getElementById("private-body").textContent="";input.value="";notice.textContent="";}
 document.getElementById("unlock").addEventListener("submit",async e=>{
 e.preventDefault();if(!crypto.subtle){notice.textContent="Secure HTTPS access is required.";return;}submit.disabled=true;notice.textContent="Unlocking…";
-try{const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(input.value),"PBKDF2",false,["deriveKey"]);input.value="";const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(salt),iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);const plaintext=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv)},key,bytes(ciphertext));const content=JSON.parse(new TextDecoder().decode(plaintext));document.getElementById("private-title").textContent=content.title;document.getElementById("private-body").textContent=content.body;notice.textContent="";gate.hidden=true;space.hidden=false;document.getElementById("lock").focus();}
+try{const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(input.value),"PBKDF2",false,["deriveKey"]);input.value="";const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(salt),iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);const plaintext=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv)},key,bytes(ciphertext));const content=JSON.parse(new TextDecoder().decode(plaintext));document.getElementById("private-title").textContent=content.title;document.getElementById("private-body").textContent=content.body;mountVideo(content.video);notice.textContent="";gate.hidden=true;space.hidden=false;document.getElementById("lock").focus();}
 catch{notice.textContent="Incorrect password or unable to unlock. Please try again.";input.value="";input.focus();}finally{submit.disabled=false;}
 });
 document.getElementById("lock").addEventListener("click",()=>{lock();input.focus();});window.addEventListener("pagehide",lock);
