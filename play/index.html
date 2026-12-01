@@ -12,6 +12,40 @@
 :root{color-scheme:dark;--bg:#0F3D32;--light:#F7F2E7;--gold:#e2bd70;--muted:#b6c7b9;--line:rgba(247,242,231,.22)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 10%,#28594b 0%,#16473a 38%,var(--bg) 80%);color:var(--light);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;display:flex;flex-direction:column}header,footer{padding:24px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}footer{border-bottom:0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header strong{letter-spacing:.04em}header a:last-child{font-size:14px;color:var(--muted)}main{flex:1;display:grid;place-items:center;padding:56px 20px}.panel{width:min(100%,480px);padding:clamp(25px,6vw,48px);background:#123a30;border:1px solid var(--line);border-radius:16px;box-shadow:0 28px 80px #061a1455}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold)}h1{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.05em;margin:12px 0 16px}p{color:var(--muted);margin:0 0 24px}label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}input{display:block;width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:#0d2f27;color:var(--light);font:inherit}button{width:100%;margin-top:16px;border:0;border-radius:100px;padding:13px 22px;background:#C6922E;color:#1F241F;font:inherit;font-weight:800;cursor:pointer}button:disabled{opacity:.6;cursor:wait}button:hover:not(:disabled){background:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.notice{font-size:13px;color:#ffe0a2;min-height:1.6em;margin-top:12px;margin-bottom:0}[hidden]{display:none!important}.lock{width:44px;height:44px;margin-bottom:18px;color:var(--gold)}
 #private{width:min(100%,1040px)}.video-player{aspect-ratio:16/9;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#071e18}.video-player iframe{display:block;width:100%;height:100%;border:0}.video-link{display:inline-block;margin-top:12px;color:var(--gold);font-size:14px;font-weight:700}#private #lock{width:auto;margin-top:24px;display:block}
+/* Production studio / draft */
+body.unlocked main{display:block;padding:48px 24px 70px}
+#private.studio{width:min(100%,1120px);margin:auto;padding:0;background:none;border:0;box-shadow:none}
+.studio-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.studio-top .eyebrow{display:flex;align-items:center;gap:10px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.draft{font-size:10px;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--line);border-radius:100px;padding:5px 12px;color:var(--muted)}
+#private #lock{margin:0;padding:8px 17px;border:1px solid var(--line);background:transparent;color:var(--light);font-size:12px}
+#private #lock:hover{background:#ffffff14}
+.studio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.studio-hero{padding:42px 0 34px;max-width:820px}
+.studio-hero h1{font-size:clamp(42px,6.6vw,82px);letter-spacing:-.065em;line-height:.98;margin:14px 0 18px;font-weight:900}
+.studio-hero p{font-size:clamp(16px,2vw,20px);max-width:690px;margin:0}
+.screen-card{background:#0b3028;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 20px 60px #061c1540}
+.screen-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 6px 16px}
+.screen-meta strong{font-size:19px;letter-spacing:-.02em}
+.screen-meta small{color:var(--muted);font-size:12px}
+.video-player{border-radius:6px;border:0}
+.screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 6px 0}
+.screen-bottom p{font-size:12px;margin:0}.video-link{margin:0}
+.brief-section{padding:38px 0 0}.section-label{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.brief-section h2{margin:8px 0 18px;font-size:clamp(25px,4vw,36px);line-height:1.1;letter-spacing:-.035em}
+.brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brief-card{background:#153e33;border:1px solid var(--line);padding:24px;border-radius:8px;min-width:0}
+.brief-card .number{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.14em}
+.brief-card h3{margin:18px 0 9px;font-size:20px;line-height:1.2;letter-spacing:-.025em}
+.brief-card p{font-size:14px;margin:0}
+.sequence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sequence-grid .brief-card{border-top:2px solid #C6922E;background:#0d352b}
+.discussion{padding:26px 30px;background:var(--light);color:var(--bg);border-radius:8px;margin-top:38px}
+.discussion .section-label{color:#795814}.discussion h2{font-size:30px;letter-spacing:-.04em;margin:8px 0 16px}
+.discussion ol{padding-left:22px;margin:0}.discussion li{padding:7px 0;font-size:15px}
+.studio-foot{font-size:12px;color:var(--muted);margin:26px 0 0}
+@media(max-width:700px){body.unlocked main{padding:24px 18px 48px}.brief-grid,.sequence-grid{grid-template-columns:1fr}.studio-hero{padding:30px 0 25px}.screen-card{padding:10px}.screen-meta strong{font-size:16px}.brief-card{padding:20px}.discussion{padding:22px}.studio-top{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -24,20 +58,30 @@
 <form id="unlock" autocomplete="off"><label for="password">Password</label><input id="password" type="password" required autocomplete="off" spellcheck="false" autocapitalize="none"><button id="submit" type="submit">Unlock Play →</button><p class="notice" id="notice" role="status" aria-live="polite"></p></form>
 <noscript><p>JavaScript is required to decrypt this page.</p></noscript>
 </section>
-<section class="panel" id="private" hidden><div class="eyebrow">Disc Generations / Play</div><h1 id="private-title"></h1><p id="private-body"></p><div id="video-player" class="video-player"></div><a id="video-link" class="video-link" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><button id="lock" type="button">Lock page</button></section>
+<section class="studio" id="private" lang="sv" hidden>
+<div class="studio-top"><div class="eyebrow"><span class="status-dot"></span>Disc Generations / Production studio</div><div class="studio-controls"><span class="draft">Private preview · Draft 01</span><button id="lock" type="button">Lås sidan</button></div></div>
+<div class="studio-hero"><div class="eyebrow">Creative direction / 2027</div><h1 id="private-title"></h1><p id="private-body"></p></div>
+<section class="screen-card" aria-label="Referensfilm"><div class="screen-meta"><strong>01 / Film reference</strong><small>Referensmaterial · För kreativ diskussion</small></div><div id="video-player" class="video-player"></div><div class="screen-bottom"><p>Visuell referens för vårt gemensamma produktionsmöte.</p><a id="video-link" class="video-link" target="_blank" rel="noopener noreferrer">Öppna på YouTube ↗</a></div></section>
+<section class="brief-section"><div class="section-label">02 / Creative direction</div><h2>Vårt visuella uttryck.</h2><div class="brief-grid" id="direction"></div></section>
+<section class="brief-section"><div class="section-label">03 / Story concept</div><h2>En möjlig berättarstruktur.</h2><div class="sequence-grid" id="sequence"></div></section>
+<section class="discussion"><div class="section-label">04 / Next conversation</div><h2>Att diskutera tillsammans.</h2><ol id="questions"></ol></section>
+<p class="studio-foot">Kreativt diskussionsunderlag, inte ett färdigt manus eller en låst produktionsplan. Different Ages. Same Game.</p>
+</section>
 </main><footer><span>© Disc Generations 2026</span><span>Different Ages. Same Game.</span></footer>
 <script>
 "use strict";
-const salt="5BsOVCHB8GO9QDC1+79IdA==",iv="sILV3IVhtLzYVL9/",ciphertext="YXZbubWBuEiN48OfwA+q8YyCtf+bODw5bt5qMboqRI5lrcNUntagmuXVnA9nTn41oXGhRqqqU2EmDZ+NlFskIva5qj99nflt2tKABsVlHq90rHtd3+pJTMdmx7MwxwYiBwUoSd1WgDCqxNjRupC7V9GlsocdRBkm+7KSkD6uyp+p058=";
+const salt="sjDnhOuiAW7MdrenUL3NHQ==",iv="SfJch38XSGA/Rjnk",ciphertext="wfB8Qm7fqcvjpC5Js+f2uPMI3yriU5iDZsIxndRrXXqz7OWyGI3Wxsq8PjFJbAQ0WonL7d0yI/a9tNaH8hZtM3m6DC7WSdEYa63JOpXtg0iJuTI4slvP4UphbC6nLBOcpJlwsah6IxO6QFYXHu/z+gIZx+Xp20KSMmhiaR82GwX74leC98WXaFBEGPfYYj5TYk2I+N20uK40Ao2l8LIydbJpg528LZwoDNNeQ5R5S3E2alTY3MyIziqdr++/B+7HMmk/VvvIReSvfs6jZw0Z0RF+/faRFRDZkYH1+MRMyitHl28ufw0KwMt5gTw49gYZm03+i45HsG8QIonXkiZrbzzetXNGBV1W24ln7RVweKiXFpdJLITyk0c4QIcNYDpcAHFvQDX7q7cCHeYOV+oLEU/bO41SWJUc3woJW9MarOQPux4wOIbdifU5NJ59IR6DWIlfDGVzmTyg5Mde1b+fNB1G1gG3kD3mFWO5rBWK9zeJ6zbPs2C34p8fWg7ExcviRRbEE1vM5T5HxhVhZZo9RYDwdXt6b33WbPzIypUzHGfMnmQ4cZrlzCBNRcAM9a4gVgVyL0RuetAswnav5v4mvkZ0Akosb56AGrUTzPC5RTUUREES03DDaUZMXGvYsQjSIBhcRAiqWCCh5Sxk4x12f7Q+wrOJOrYLzdOiyuXWIre0ZaKgkkVpKYeovhlOFtVO+dGKnAzbiPu9hYLVBMROFpvAEvra+MJUNagnxoz5egpGdQ4RDU35/9MBEhXmOPHWDggVOjF9/CsTZIIFuX/Dvjqfh1yr4cuNYXsZT6BCzowW/1CcznjKfke0an8O4wwmlYvvECxLx9UCcvUv1NvuCaLSyDdH1gBgriHOl+Q8+bBB2hwobwOMZ60cLwsFA0jgQErLD5hManOOXvFC26rUK58/UJ6V1uiVFNh0iCSo21qxA9lHWqcAikUiKw2o07+MwxHEHBkiHOek2VcHOPBYSEK05IlktKARBbTtX+oDq9w7nPNBY2LwkpDYBDTer787NAK+37y/vGZixD3M9KLgWlz/1ODnTsKqGKaw/PewVspv5jV/FlIErbrNp6LOOHGrAnM9W/FeNvvptKwAD2h0c/sbUNVqkQhdQJCJbwpBA8SzcZSIG5pGSBFQbMkc8up33ITgZh8Zm43mxDJVq87blaXDdBnWQAs48dEEylMiv6EcCnuLfbKTcpwf43eoVLYsG8ubi3jI/lAuSYsBWNadX1KVq14pw+EaUZ24SBGP7QVcMzvp0JEDn97l1YYoLoKs0Xxrmq8WKxL+LkqhclxW50ltR+RWPnC8coExkQZPIX5roUVXGguTS2gIyLNTlOFGFChiRH7FJ6+VXEeILmT4sBjN3X28Nw==";
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const gate=document.getElementById("gate"),space=document.getElementById("private"),input=document.getElementById("password"),notice=document.getElementById("notice"),submit=document.getElementById("submit");
 const player=document.getElementById("video-player"),videoLink=document.getElementById("video-link");
 function mountVideo(id){if(typeof id!=="string"||!/^[A-Za-z0-9_-]{11}$/.test(id))throw Error("Invalid video ID");const iframe=document.createElement("iframe");iframe.title="YouTube video player";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";iframe.allowFullscreen=true;iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";player.replaceChildren(iframe);videoLink.href="https://www.youtube.com/watch?v="+id;}
-function lock(){player.replaceChildren();videoLink.removeAttribute("href");space.hidden=true;gate.hidden=false;document.getElementById("private-title").textContent="";document.getElementById("private-body").textContent="";input.value="";notice.textContent="";}
+function renderCards(id,items){const target=document.getElementById(id);target.replaceChildren();items.forEach((item,i)=>{const card=document.createElement("article");card.className="brief-card";const n=document.createElement("div");n.className="number";n.textContent=String(i+1).padStart(2,"0");const h=document.createElement("h3");h.textContent=item.title;const p=document.createElement("p");p.textContent=item.body;card.append(n,h,p);target.append(card);});}
+function renderBrief(content){renderCards("direction",content.direction);renderCards("sequence",content.sequence);const q=document.getElementById("questions");q.replaceChildren();content.questions.forEach(value=>{const li=document.createElement("li");li.textContent=value;q.append(li);});}
+function lock(){document.body.classList.remove("unlocked");["direction","sequence","questions"].forEach(id=>document.getElementById(id).replaceChildren());player.replaceChildren();videoLink.removeAttribute("href");space.hidden=true;gate.hidden=false;document.getElementById("private-title").textContent="";document.getElementById("private-body").textContent="";input.value="";notice.textContent="";}
 document.getElementById("unlock").addEventListener("submit",async e=>{
 e.preventDefault();if(!crypto.subtle){notice.textContent="Secure HTTPS access is required.";return;}submit.disabled=true;notice.textContent="Unlocking…";
-try{const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(input.value),"PBKDF2",false,["deriveKey"]);input.value="";const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(salt),iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);const plaintext=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv)},key,bytes(ciphertext));const content=JSON.parse(new TextDecoder().decode(plaintext));document.getElementById("private-title").textContent=content.title;document.getElementById("private-body").textContent=content.body;mountVideo(content.video);notice.textContent="";gate.hidden=true;space.hidden=false;document.getElementById("lock").focus();}
-catch{notice.textContent="Incorrect password or unable to unlock. Please try again.";input.value="";input.focus();}finally{submit.disabled=false;}
+try{const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(input.value),"PBKDF2",false,["deriveKey"]);input.value="";const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(salt),iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);const plaintext=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv)},key,bytes(ciphertext));const content=JSON.parse(new TextDecoder().decode(plaintext));document.getElementById("private-title").textContent=content.title;document.getElementById("private-body").textContent=content.body;mountVideo(content.video);renderBrief(content);notice.textContent="";gate.hidden=true;space.hidden=false;document.body.classList.add("unlocked");document.getElementById("lock").focus();}
+catch{lock();notice.textContent="Incorrect password or unable to unlock. Please try again.";input.value="";input.focus();}finally{submit.disabled=false;}
 });
 document.getElementById("lock").addEventListener("click",()=>{lock();input.focus();});window.addEventListener("pagehide",lock);
 </script>
