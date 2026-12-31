@@ -72,12 +72,12 @@ header{background:var(--light);color:var(--bg);border-color:#d8d4c8}.navlinks a{
 </div>
 <div class="battle-film">
 <div class="battle-frame">
-<a id="lammhult-play" class="battle-poster" href="https://www.youtube.com/watch?v=4yP7QeltYf4" aria-label="Play France vs Sweden in Lammhult" aria-describedby="lammhult-info">
+<a id="lammhult-play" class="battle-poster" href="https://www.youtube.com/watch?v=4yP7QeltYf4" aria-label="Play France vs Sweden in Lammhult">
 <img src="/generations-battle/lammhult.webp" width="1280" height="720" alt="Girls vs Dad! Margaux’s disc in flight at Lammhult" fetchpriority="high">
 <span><svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M1 0 12 7 1 14Z"/></svg>Play</span>
 </a>
 </div>
-<div class="battle-links"><a href="https://www.youtube.com/watch?v=4yP7QeltYf4" target="_blank" rel="noopener">Open on YouTube ↗</a><span id="lammhult-info">If the film is private, sign in with an invited account on YouTube.</span><span id="lammhult-notice" role="status"></span></div>
+<div class="battle-links"><a href="https://www.youtube.com/watch?v=4yP7QeltYf4" target="_blank" rel="noopener">Open on YouTube ↗</a><span id="lammhult-notice" role="status"></span></div>
 </div></article></div></div>
 <div class="feature-band"><div class="wrap"><strong>Two against one.</strong><p>Best shot doubles vs singles · Lammhults Discgolfbana</p></div></div>
 <section class="series-story"><div class="wrap"><span class="series-label">THE FORMAT</span><h2>Generations Battle</h2><div class="format-grid"><article class="format-card"><span class="serial">01</span><h3>Putting battles</h3><p>Short-range challenges and creative putting games.</p></article><article class="format-card"><span class="serial">02</span><h3>Accuracy games</h3><p>Test precision with formats that both generations can enjoy.</p></article><article class="format-card"><span class="serial">03</span><h3>Course battles</h3><p>Team up for a round. In Lammhult, Mum and Margaux both throw, then play from the better spot.</p></article></div><div class="why"><h2>Why it matters.</h2><p>Margaux sets the pace. Some days we play a full round. Other days we pack up early. Either way, we’ve spent the afternoon together.</p></div></div></section><section class="future"><div class="wrap"><span class="series-label">GENERATIONS BATTLE / SEASON 01</span><h2>Episodes</h2><div class="episode-list"><a class="episode-row" href="#lammhult"><small>01 · Lammhult</small><strong>France vs Sweden · Mum &amp; Margaux vs Dad ↑</strong></a></div><a class="btn primary" href="https://www.youtube.com/@DiscGenerations">Follow the story on YouTube ↗</a></div></section><section class="other-series"><div class="wrap"><span class="series-label">DISC GENERATIONS</span><h2>Explore the other stories.</h2><div class="other-grid-v2"><a class="other-card" href="/road-to-mimizan/" style="--accent:#E4BB7D"><small>THE JOURNEY</small><strong>Road to Mimizan 2027 <span aria-hidden="true">↗</span></strong></a><a class="other-card" href="/project-60/" style="--accent:#F1BF6D"><small>THE PROGRESS</small><strong>Project 60 <span aria-hidden="true">↗</span></strong></a><a class="other-card" href="/same-disc-two-generations/" style="--accent:#A3DCE4"><small>THE EXPERIMENT</small><strong>Same Disc, Two Generations <span aria-hidden="true">↗</span></strong></a><a class="other-card" href="/course-explorers/" style="--accent:#B5D3AC"><small>THE DISCOVERY</small><strong>Course Explorers <span aria-hidden="true">↗</span></strong></a></div></div></section></main>
@@ -85,7 +85,6 @@ header{background:var(--light);color:var(--bg);border-color:#d8d4c8}.navlinks a{
 (() => {
   const cover = document.getElementById('lammhult-play');
   const notice = document.getElementById('lammhult-notice');
-  const info = document.getElementById('lammhult-info');
   let active;
   cover.addEventListener('click', event => {
     if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button > 0) return;
@@ -106,13 +105,9 @@ header{background:var(--light);color:var(--bg);border-color:#d8d4c8}.navlinks a{
     function attach() {
       if (frame !== active || !window.YT || !window.YT.Player) return;
       new window.YT.Player(frame.id, { events: {
-        onStateChange(e) { if (frame === active && e.data === 1) info.hidden = true; },
         onError(e) {
           if (frame !== active) return;
-          notice.textContent = e.data === 100
-            ? 'This film is private or unavailable. Invited viewers can open it on YouTube.'
-            : 'Playback is unavailable here. Please open the film on YouTube.';
-          info.hidden = true;
+          notice.textContent = 'Playback is unavailable here. Please open the film on YouTube.';
           active = null;
           const focused = document.activeElement === frame;
           e.target.destroy();
